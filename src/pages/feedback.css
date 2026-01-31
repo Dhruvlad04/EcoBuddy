@@ -1,0 +1,164 @@
+.feedback-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url(/hero-bg.jpg) no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.feedback-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+
+.feedback-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 50px 40px;
+  background: #1f3a34;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(18, 18, 13, 0.893);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.feedback-container h1 {
+  font-size: 1.8rem;
+  color: #fffff9;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.feedback-container .subtitle {
+  color: #f3f4ee;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: #f9faf5;
+  border: 1px solid #f0f0ec;
+  border-radius: 6px;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #999;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #047c38;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(4, 124, 56, 0.2);
+}
+
+#btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #047c38;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btn:hover:not(:disabled) {
+  background: #036b31;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(4, 124, 56, 0.3);
+}
+
+#btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.success-message {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+.error-message {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .feedback-container {
+    max-width: 100%;
+    padding: 30px 20px;
+  }
+
+  .feedback-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .feedback-container .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  #btn {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
